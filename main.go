@@ -3,7 +3,6 @@ package main
 import (
 	"errors"
 	"fmt"
-	"log"
 )
 
 var (
@@ -65,30 +64,3 @@ func processTruck(truck Truck) error {
 
 	return nil
 }
-
-func main() {
-	nt := &NormalTruck{id: "1"}
-	et := &ElectricTruck{id: "2"}
-
-	person := make(map[string]interface{}, 0)
-	person["name"] = "Jon"
-	person["age"] = 41
-
-	age, exists := person["age"].(int)
-	if !exists {
-		log.Fatal("age deos not exists return")
-	}
-	log.Println(age)
-
-	err := processTruck(nt)
-	if err != nil {
-		log.Fatalf("Error processing truck: %s", err)
-	}
-
-	err = processTruck(et)
-	if err != nil {
-		log.Fatalf("Error processing truck: %s", err)
-	}
-	log.Println(nt.cargo)
-	log.Println(et.battery)
-  }
